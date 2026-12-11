@@ -1,734 +1,1148 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#10243a">
-<title>التقويم السنوي | Annual Calendar</title>
-<link rel="shortcut icon" href="/favicon.ico">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script src="hijri.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10243a">
+  <title>التقويم السنوي | Annual Calendar</title>
+  <link rel="shortcut icon" href="/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <script src="hijri.js"></script>
 
-<style>
-:root {
-  --primary: #2855c5;
-  --primary-dark: #183b91;
-  --ink: #172b43;
-  --muted: #78869a;
-  --line: #e7ecf3;
-  --bg: #f3f6fb;
-  --white: #fff;
-  --today: #2855c5;
-  --weekend: #fff3d9;
-  --national: #ffe7e8;
-  --ramadan: #def7e8;
-  --hijri: #f1e8ff;
-  --shadow: 0 8px 28px rgba(31,52,83,.06);
-}
+  <style>
+    :root {
+      --primary: #2855c5;
+      --primary-dark: #183b91;
+      --ink: #172b43;
+      --muted: #78869a;
+      --line: #e7ecf3;
+      --bg: #f3f6fb;
+      --white: #fff;
+      --today: #2855c5;
+      --weekend: #fff3d9;
+      --national: #ffe7e8;
+      --ramadan: #def7e8;
+      --hijri: #f1e8ff;
+      --shadow: 0 8px 28px rgba(31, 52, 83, .06);
+    }
 
-* { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
 
-body {
-  margin: 0;
-  padding: 30px;
-  background: var(--bg);
-  color: var(--ink);
-  font-family: "IBM Plex Sans Arabic", Tahoma, sans-serif;
-}
+    body {
+      margin: 0;
+      padding: 30px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "IBM Plex Sans Arabic", Tahoma, sans-serif;
+    }
 
-.page {
-  max-width: 1600px;
-  margin: auto;
-}
+    .page {
+      max-width: 1600px;
+      margin: auto;
+    }
 
-/* HEADER */
+    /* HEADER */
 
-.hero {
-  position: relative;
-  overflow: hidden;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 32px 38px;
-  margin-bottom: 24px;
-  color: white;
-  border-radius: 22px;
-  background: linear-gradient(120deg,#10243a,#1d478c 60%,#3978df);
-  box-shadow: var(--shadow);
-}
+    .hero {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 32px 38px;
+      margin-bottom: 24px;
+      color: white;
+      border-radius: 22px;
+      background: linear-gradient(120deg, #10243a, #1d478c 60%, #3978df);
+      box-shadow: var(--shadow);
+    }
 
-.hero:after {
-  content: "";
-  position: absolute;
-  width: 260px;
-  height: 260px;
-  left: -80px;
-  top: -130px;
-  border: 1px solid #ffffff30;
-  border-radius: 50%;
-  box-shadow: 0 0 0 30px #ffffff09,
-              0 0 0 60px #ffffff08;
-}
+    .hero:after {
+      content: "";
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      left: -80px;
+      top: -130px;
+      border: 1px solid #ffffff30;
+      border-radius: 50%;
+      box-shadow: 0 0 0 30px #ffffff09,
+        0 0 0 60px #ffffff08;
+    }
 
-.hero-content { position: relative; z-index: 1; }
+    .hero-content {
+      position: relative;
+      z-index: 1;
+    }
 
-.eyebrow {
-  margin: 0 0 5px;
-  color: #c5d7ff;
-  font-size: 13px;
-  font-weight: 600;
-}
+    .eyebrow {
+      margin: 0 0 5px;
+      color: #c5d7ff;
+      font-size: 13px;
+      font-weight: 600;
+    }
 
-h1 {
-  margin: 0;
-  font-size: clamp(25px,3vw,38px);
-  font-weight: 700;
-}
+    h1 {
+      margin: 0;
+      font-size: clamp(25px, 3vw, 38px);
+      font-weight: 700;
+    }
 
-.subtitle {
-  margin: 8px 0 0;
-  color: #dce7ff;
-  font-size: 14px;
-}
+    .subtitle {
+      margin: 8px 0 0;
+      color: #dce7ff;
+      font-size: 14px;
+    }
 
-.hero-icon {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  place-items: center;
-  width: 70px;
-  height: 70px;
-  border: 1px solid #ffffff40;
-  border-radius: 20px;
-  background: #ffffff18;
-  font-size: 35px;
-}
+    .hero-icon {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      place-items: center;
+      width: 70px;
+      height: 70px;
+      border: 1px solid #ffffff40;
+      border-radius: 20px;
+      background: #ffffff18;
+      font-size: 35px;
+    }
 
-/* MAIN LAYOUT */
+    /* MAIN LAYOUT */
 
-.layout {
-  display: grid;
-  grid-template-columns: minmax(0,1fr) 310px;
-  gap: 22px;
-  align-items: start;
-}
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 310px;
+      gap: 22px;
+      align-items: start;
+    }
 
-.panel {
-  min-width: 0;
-  padding: 22px;
-  border: 1px solid var(--line);
-  border-radius: 18px;
-  background: white;
-  box-shadow: var(--shadow);
-}
+    .panel {
+      min-width: 0;
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: white;
+      box-shadow: var(--shadow);
+    }
 
-/* CONTROLS */
+    /* CONTROLS */
 
-.toolbar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: end;
-  gap: 14px;
-  margin-bottom: 18px;
-  padding: 16px;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  background: #f8faff;
-}
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      gap: 14px;
+      margin-bottom: 18px;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #f8faff;
+    }
 
-.field {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  min-width: 150px;
-}
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 150px;
+    }
 
-.field label {
-  color: var(--muted);
-  font-size: 12px;
-  font-weight: 700;
-}
+    .field label {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+    }
 
-input, select {
-  width: 100%;
-  min-height: 43px;
-  padding: 8px 12px;
-  border: 1px solid #d6deeb;
-  border-radius: 10px;
-  outline: none;
-  background: white;
-  color: var(--ink);
-  font: inherit;
-  font-weight: 600;
-}
+    input,
+    select {
+      width: 100%;
+      min-height: 43px;
+      padding: 8px 12px;
+      border: 1px solid #d6deeb;
+      border-radius: 10px;
+      outline: none;
+      background: white;
+      color: var(--ink);
+      font: inherit;
+      font-weight: 600;
+    }
 
-input:focus, select:focus {
-  border-color: var(--primary);
-  box-shadow: 0 0 0 3px #2855c51c;
-}
+    input:focus,
+    select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px #2855c51c;
+    }
 
-/* CALENDAR */
+    /* CALENDAR */
 
-#tcal {
-  width: 100%;
-  border-collapse: separate;
-  border-spacing: 9px;
-  font-size: 12px;
-}
+    #tcal {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 9px;
+      font-size: 12px;
+    }
 
-#tcal > tbody > tr > td {
-  width: 25%;
-  padding: 0;
-  border: 0;
-  vertical-align: top;
-}
+    #tcal>tbody>tr>td {
+      width: 25%;
+      padding: 0;
+      border: 0;
+      vertical-align: top;
+    }
 
-#tcal table {
-  width: 100%;
-  table-layout: fixed;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  border-spacing: 0;
-  border-collapse: separate;
-  overflow: hidden;
-  background: white;
-}
+    #tcal table {
+      width: 100%;
+      table-layout: fixed;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      border-spacing: 0;
+      border-collapse: separate;
+      overflow: hidden;
+      background: white;
+    }
 
-#tcal table th {
-  padding: 8px 2px;
-  border: 0;
-  background: #edf3ff;
-  color: #244b9a;
-  font-size: 11px;
-  text-align: center;
-}
+    #tcal table th {
+      padding: 8px 2px;
+      border: 0;
+      background: #edf3ff;
+      color: #244b9a;
+      font-size: 11px;
+      text-align: center;
+    }
 
-#tcal table tr:first-child th {
-  padding: 10px 4px;
-  background: #e7efff;
-  color: #173d88;
-  font-size: 14px;
-  font-weight: 700;
-}
+    #tcal table tr:first-child th {
+      padding: 10px 4px;
+      background: #e7efff;
+      color: #173d88;
+      font-size: 14px;
+      font-weight: 700;
+    }
 
-#tcal table td {
-  height: 34px;
-  padding: 5px 2px;
-  border: 0;
-  border-top: 1px solid #f0f2f6;
-  color: #34445b;
-  text-align: center;
-  vertical-align: middle;
-  font-size: 12px;
-  transition: .15s;
-}
+    #tcal table td {
+      height: 34px;
+      padding: 5px 2px;
+      border: 0;
+      border-top: 1px solid #f0f2f6;
+      color: #34445b;
+      text-align: center;
+      vertical-align: middle;
+      font-size: 12px;
+      transition: .15s;
+    }
 
-#tcal table td:not(:empty):hover {
-  outline: 1px solid var(--primary);
-  outline-offset: -2px;
-  border-radius: 6px;
-}
+    #tcal table td:not(:empty):hover {
+      outline: 1px solid var(--primary);
+      outline-offset: -2px;
+      border-radius: 6px;
+    }
 
-#tcal td.today {
-  background: var(--today) !important;
-  color: white !important;
-  border-radius: 7px;
-  font-weight: 700;
-}
+    #tcal td.today {
+      background: var(--today) !important;
+      color: white !important;
+      border-radius: 7px;
+      font-weight: 700;
+    }
 
-#tcal td.weekend {
-  background: var(--weekend) !important;
-  color: #8a5b09;
-}
+    #tcal td.weekend {
+      background: var(--weekend) !important;
+      color: #8a5b09;
+    }
 
-#tcal td.national-holiday {
-  background: var(--national) !important;
-  color: #b42332;
-  font-weight: 700;
-}
+    #tcal td.national-holiday {
+      background: var(--national) !important;
+      color: #b42332;
+      font-weight: 700;
+    }
 
-#tcal td.ramadan {
-  background: var(--ramadan) !important;
-  color: #167044;
-  font-weight: 700;
-}
+    #tcal td.ramadan {
+      background: var(--ramadan) !important;
+      color: #167044;
+      font-weight: 700;
+    }
 
-#tcal td.hijri-holiday {
-  background: var(--hijri) !important;
-  color: #7138a5;
-  font-weight: 700;
-}
+    #tcal td.hijri-holiday {
+      background: var(--hijri) !important;
+      color: #7138a5;
+      font-weight: 700;
+    }
 
-/* SIDE PANEL */
+    /* SIDE PANEL */
 
-.side-panel h3 {
-  margin: 0 0 12px;
-  padding-bottom: 10px;
-  border-bottom: 1px solid var(--line);
-  color: var(--ink);
-  font-size: 17px;
-}
+    .side-panel h3 {
+      margin: 0 0 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+      color: var(--ink);
+      font-size: 17px;
+    }
 
-.side-panel h3:not(:first-child) {
-  margin-top: 26px;
-}
+    .side-panel h3:not(:first-child) {
+      margin-top: 26px;
+    }
 
-#holidays table,
-#hijriholidays table {
-  width: 100%;
-  border-collapse: separate;
-  border-spacing: 0 7px;
-  font-size: 12px;
-}
+    #holidays table,
+    #hijriholidays table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0 7px;
+      font-size: 12px;
+    }
 
-#holidays td,
-#hijriholidays td {
-  padding: 8px !important;
-  border: 1px solid var(--line) !important;
-  background: #fbfcff;
-  color: #33445d;
-  vertical-align: middle;
-}
+    #holidays td,
+    #hijriholidays td {
+      padding: 8px !important;
+      border: 1px solid var(--line) !important;
+      background: #fbfcff;
+      color: #33445d;
+      vertical-align: middle;
+    }
 
-#holidays td:first-child,
-#hijriholidays td:first-child {
-  width: 85px;
-  color: var(--primary-dark);
-  font-weight: 700;
-  white-space: nowrap;
-}
+    #holidays td:first-child,
+    #hijriholidays td:first-child {
+      width: 85px;
+      color: var(--primary-dark);
+      font-weight: 700;
+      white-space: nowrap;
+    }
 
-.legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px 16px;
-  margin: 18px 8px 4px;
-  color: var(--muted);
-  font-size: 11px;
-}
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 16px;
+      margin: 18px 8px 4px;
+      color: var(--muted);
+      font-size: 11px;
+    }
 
-.legend span {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
+    .legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
 
-.dot {
-  width: 10px;
-  height: 10px;
-  display: inline-block;
-  border-radius: 3px;
-}
+    .dot {
+      width: 10px;
+      height: 10px;
+      display: inline-block;
+      border-radius: 3px;
+    }
 
-.dot.today { background: var(--today); }
-.dot.weekend { background: #f2c76c; }
-.dot.national { background: #ef8b91; }
-.dot.ramadan { background: #6acb91; }
-.dot.hijri { background: #b58be0; }
+    .dot.today {
+      background: var(--today);
+    }
 
-.note {
-  margin-top: 18px;
-  color: var(--muted);
-  font-size: 11px;
-  text-align: center;
-}
+    .dot.weekend {
+      background: #f2c76c;
+    }
 
-@media(max-width:1050px) {
-  .layout { grid-template-columns: 1fr; }
-  .side-panel {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 20px;
-  }
-  .side-panel h3:not(:first-child) { margin-top: 0; }
-}
+    .dot.national {
+      background: #ef8b91;
+    }
 
-@media(max-width:760px) {
-  body { padding: 12px 8px; }
-  .hero { padding: 22px; border-radius: 16px; }
-  .hero-icon { width: 52px; height: 52px; font-size: 25px; }
-  .panel { padding: 10px; }
-  #tcal { border-spacing: 4px; }
-  #tcal table th { font-size: 9px; padding: 6px 0; }
-  #tcal table tr:first-child th { font-size: 11px; }
-  #tcal table td { height: 28px; font-size: 10px; }
-  .side-panel { display: block; }
-  .side-panel h3:not(:first-child) { margin-top: 22px; }
-  .field { flex: 1 1 130px; }
-}
+    .dot.ramadan {
+      background: #6acb91;
+    }
 
-@media print {
-  body { padding: 0; background: white; }
-  .hero, .panel { box-shadow: none; }
-}
-</style>
+    .dot.hijri {
+      background: #b58be0;
+    }
+
+    .note {
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 11px;
+      text-align: center;
+    }
+
+    @media(max-width:1050px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .side-panel {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+      }
+
+      .side-panel h3:not(:first-child) {
+        margin-top: 0;
+      }
+    }
+
+    @media(max-width:760px) {
+      body {
+        padding: 12px 8px;
+      }
+
+      .hero {
+        padding: 22px;
+        border-radius: 16px;
+      }
+
+      .hero-icon {
+        width: 52px;
+        height: 52px;
+        font-size: 25px;
+      }
+
+      .panel {
+        padding: 10px;
+      }
+
+      #tcal {
+        border-spacing: 4px;
+      }
+
+      #tcal table th {
+        font-size: 9px;
+        padding: 6px 0;
+      }
+
+      #tcal table tr:first-child th {
+        font-size: 11px;
+      }
+
+      #tcal table td {
+        height: 28px;
+        font-size: 10px;
+      }
+
+      .side-panel {
+        display: block;
+      }
+
+      .side-panel h3:not(:first-child) {
+        margin-top: 22px;
+      }
+
+      .field {
+        flex: 1 1 130px;
+      }
+    }
+
+    @media print {
+      body {
+        padding: 0;
+        background: white;
+      }
+
+      .hero,
+      .panel {
+        box-shadow: none;
+      }
+    }
+
+
+
+    /* =========================================
+   RESPONSIVE DESIGN - CALENDRIER
+   ========================================= */
+
+    /* Tablettes et petits écrans */
+    @media screen and (max-width: 1100px) {
+
+      body {
+        padding: 18px;
+      }
+
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .side-panel {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px;
+      }
+
+      #tcal {
+        border-spacing: 7px;
+      }
+    }
+
+    /* Tablettes */
+    @media screen and (max-width: 800px) {
+
+      body {
+        padding: 12px;
+      }
+
+      .hero {
+        padding: 24px;
+      }
+
+      .panel {
+        padding: 14px;
+      }
+
+      /* Deux mois par ligne */
+      #tcal {
+        border-spacing: 7px;
+      }
+
+      #tcal>tbody>tr {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 10px;
+      }
+
+      #tcal>tbody>tr>td {
+        width: calc(50% - 5px);
+      }
+
+      #tcal table td {
+        height: 36px;
+        font-size: 12px;
+      }
+
+      #tcal table th {
+        font-size: 10px;
+      }
+    }
+
+    /* Smartphones */
+    @media screen and (max-width: 600px) {
+
+      body {
+        padding: 8px;
+        font-size: 14px;
+      }
+
+      .page {
+        width: 100%;
+      }
+
+      /* En-tête */
+      .hero {
+        padding: 19px 16px;
+        margin-bottom: 12px;
+        border-radius: 14px;
+      }
+
+      h1 {
+        font-size: 23px;
+        line-height: 1.5;
+      }
+
+      .eyebrow {
+        font-size: 11px;
+      }
+
+      .subtitle {
+        font-size: 12px;
+      }
+
+      .hero-icon {
+        width: 45px;
+        height: 45px;
+        flex-basis: 45px;
+        border-radius: 13px;
+        font-size: 22px;
+      }
+
+      /* Panneaux */
+      .panel {
+        padding: 12px 9px;
+        border-radius: 12px;
+      }
+
+      /* Commandes */
+      .toolbar {
+        padding: 11px;
+        gap: 10px;
+        margin-bottom: 12px;
+      }
+
+      .field {
+        flex: 1 1 100%;
+        min-width: 0;
+      }
+
+      input,
+      select {
+        min-height: 45px;
+        font-size: 15px;
+      }
+
+      /* Un mois par ligne */
+      #tcal {
+        display: block;
+        width: 100%;
+        border-spacing: 0;
+      }
+
+      #tcal>tbody {
+        display: block;
+      }
+
+      #tcal>tbody>tr {
+        display: block;
+        margin: 0;
+      }
+
+      #tcal>tbody>tr>td {
+        display: block;
+        width: 100%;
+        padding: 0;
+        margin-bottom: 13px;
+      }
+
+      #tcal table {
+        width: 100%;
+        table-layout: fixed;
+        border-radius: 11px;
+      }
+
+      #tcal table tr:first-child th {
+        padding: 11px 4px;
+        font-size: 15px;
+      }
+
+      #tcal table th {
+        height: 32px;
+        padding: 5px 1px;
+        font-size: 11px;
+      }
+
+      #tcal table td {
+        height: 39px;
+        padding: 5px 1px;
+        font-size: 13px;
+      }
+
+      /* Les dates sont plus faciles à toucher */
+      #tcal table td:not(:empty) {
+        cursor: pointer;
+      }
+
+      /* Légende */
+      .legend {
+        gap: 9px 12px;
+        margin: 14px 4px;
+        font-size: 11px;
+      }
+
+      .dot {
+        width: 9px;
+        height: 9px;
+      }
+
+      /* Panneau des fêtes */
+      .side-panel {
+        display: block;
+      }
+
+      .side-panel h3 {
+        font-size: 16px;
+      }
+
+      .side-panel h3:not(:first-child) {
+        margin-top: 24px;
+      }
+
+      #holidays table,
+      #hijriholidays table {
+        font-size: 12px;
+      }
+
+      #holidays td,
+      #hijriholidays td {
+        padding: 10px 8px !important;
+      }
+
+      .note {
+        font-size: 10px;
+        line-height: 1.8;
+      }
+    }
+
+    /* Très petits smartphones */
+    @media screen and (max-width: 360px) {
+
+      h1 {
+        font-size: 19px;
+      }
+
+      .hero {
+        padding: 15px 12px;
+      }
+
+      #tcal table th {
+        font-size: 9px;
+      }
+
+      #tcal table td {
+        height: 34px;
+        font-size: 11px;
+      }
+
+      .legend {
+        font-size: 10px;
+      }
+    }
+
+    /* Impression */
+    @media print {
+
+      body {
+        padding: 0;
+        background: white;
+      }
+
+      .hero,
+      .panel {
+        box-shadow: none;
+      }
+
+      .toolbar {
+        background: white;
+      }
+
+    }
+  </style>
 </head>
 
 <body>
-<div class="page">
+  <div class="page">
 
-<header class="hero">
-  <div class="hero-content">
-    <p class="eyebrow">التقويم الميلادي والهجري</p>
-    <h1 id="taqwim">التّقويم السّنوي لسنة</h1>
-    <p class="subtitle">نظرة سنوية على الأيام والمناسبات والأعياد</p>
+    <header class="hero">
+      <div class="hero-content">
+        <p class="eyebrow">التقويم الميلادي والهجري</p>
+        <h1 id="taqwim">التّقويم السّنوي لسنة</h1>
+        <p class="subtitle">نظرة سنوية على الأيام والمناسبات والأعياد</p>
+      </div>
+      <div class="hero-icon">☾</div>
+    </header>
+
+    <main class="layout">
+
+      <section class="panel">
+
+        <div class="toolbar">
+          <div class="field">
+            <label for="iY">السّنة</label>
+            <input type="number" id="iY" min="1" max="3000" onchange="Cal()">
+          </div>
+
+          <div class="field">
+            <label for="mycountry">الدولة</label>
+            <select id="mycountry" onchange="Cal()">
+              <option value="Tunisia" selected>Tunisia</option>
+              <option value="Algeria">Algeria</option>
+              <option value="Egypt">Egypt</option>
+              <option value="Morocco">Morocco</option>
+              <option value="France">France</option>
+              <option value="Senegal">Senegal</option>
+            </select>
+          </div>
+        </div>
+
+        <table id="tcal">
+          <tr>
+            <td>
+              <table id="t1">
+                <tr>
+                  <th colspan="7">Jan</th>
+                </tr>
+              </table>
+            </td>
+            <td>
+              <table id="t2">
+                <tr>
+                  <th colspan="7">Feb</th>
+                </tr>
+              </table>
+            </td>
+            <td>
+              <table id="t3">
+                <tr>
+                  <th colspan="7">Mar</th>
+                </tr>
+              </table>
+            </td>
+            <td>
+              <table id="t4">
+                <tr>
+                  <th colspan="7">Apr</th>
+                </tr>
+              </table>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <table id="t5">
+                <tr>
+                  <th colspan="7">May</th>
+                </tr>
+              </table>
+            </td>
+            <td>
+              <table id="t6">
+                <tr>
+                  <th colspan="7">Jun</th>
+                </tr>
+              </table>
+            </td>
+            <td>
+              <table id="t7">
+                <tr>
+                  <th colspan="7">Jul</th>
+                </tr>
+              </table>
+            </td>
+            <td>
+              <table id="t8">
+                <tr>
+                  <th colspan="7">Aug</th>
+                </tr>
+              </table>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <table id="t9">
+                <tr>
+                  <th colspan="7">Sep</th>
+                </tr>
+              </table>
+            </td>
+            <td>
+              <table id="t10">
+                <tr>
+                  <th colspan="7">Oct</th>
+                </tr>
+              </table>
+            </td>
+            <td>
+              <table id="t11">
+                <tr>
+                  <th colspan="7">Nov</th>
+                </tr>
+              </table>
+            </td>
+            <td>
+              <table id="t12">
+                <tr>
+                  <th colspan="7">Dec</th>
+                </tr>
+              </table>
+            </td>
+          </tr>
+        </table>
+
+        <div class="legend">
+          <span><i class="dot today"></i> اليوم</span>
+          <span><i class="dot weekend"></i> عطلة نهاية الأسبوع</span>
+          <span><i class="dot national"></i> عيد وطني</span>
+          <span><i class="dot ramadan"></i> رمضان</span>
+          <span><i class="dot hijri"></i> مناسبة هجرية</span>
+        </div>
+
+        <p class="note">
+          قد تختلف تواريخ المناسبات الهجرية حسب رؤية الهلال والبلد.
+        </p>
+
+      </section>
+
+      <aside class="panel side-panel">
+
+        <section>
+          <h3>الأعياد الوطنيّة</h3>
+          <div id="holidays"></div>
+        </section>
+
+        <section>
+          <h3>الأعياد الدّينيّة</h3>
+          <div id="hijriholidays"></div>
+        </section>
+
+      </aside>
+    </main>
   </div>
-  <div class="hero-icon">☾</div>
-</header>
 
-<main class="layout">
+  <script>
+    let hijriholiday = [];
 
-<section class="panel">
+    const days = [
+      "الإثنين", "الثلاثاء", "الأربعاء",
+      "الخميس", "الجمعة", "السبت", "الأحد"
+    ];
 
-  <div class="toolbar">
-    <div class="field">
-      <label for="iY">السّنة</label>
-      <input type="number" id="iY" min="1" max="3000" onchange="Cal()">
-    </div>
+    const months = [
+      "جانفي", "فيفري", "مارس", "أفريل",
+      "ماي", "جوان", "جويلية", "أوت",
+      "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"
+    ];
 
-    <div class="field">
-      <label for="mycountry">الدولة</label>
-      <select id="mycountry" onchange="Cal()">
-        <option value="Tunisia" selected>Tunisia</option>
-        <option value="Algeria">Algeria</option>
-        <option value="Egypt">Egypt</option>
-        <option value="Morocco">Morocco</option>
-        <option value="France">France</option>
-        <option value="Senegal">Senegal</option>
-      </select>
-    </div>
-  </div>
+    const monthEnglish = [
+      "Jan", "Feb", "Mar", "Apr", "May", "Jun",
+      "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"
+    ];
 
-  <table id="tcal">
-    <tr>
-      <td><table id="t1"><tr><th colspan="7">Jan</th></tr></table></td>
-      <td><table id="t2"><tr><th colspan="7">Feb</th></tr></table></td>
-      <td><table id="t3"><tr><th colspan="7">Mar</th></tr></table></td>
-      <td><table id="t4"><tr><th colspan="7">Apr</th></tr></table></td>
-    </tr>
-    <tr>
-      <td><table id="t5"><tr><th colspan="7">May</th></tr></table></td>
-      <td><table id="t6"><tr><th colspan="7">Jun</th></tr></table></td>
-      <td><table id="t7"><tr><th colspan="7">Jul</th></tr></table></td>
-      <td><table id="t8"><tr><th colspan="7">Aug</th></tr></table></td>
-    </tr>
-    <tr>
-      <td><table id="t9"><tr><th colspan="7">Sep</th></tr></table></td>
-      <td><table id="t10"><tr><th colspan="7">Oct</th></tr></table></td>
-      <td><table id="t11"><tr><th colspan="7">Nov</th></tr></table></td>
-      <td><table id="t12"><tr><th colspan="7">Dec</th></tr></table></td>
-    </tr>
-  </table>
+    const holidays = [
+      { country: "Tunisia", label: "رأس السنة الميلادية", m: 1, d: 1 },
+      { country: "Tunisia", label: "عيد الاستقلال", m: 3, d: 20 },
+      { country: "Tunisia", label: "عيد الشهداء", m: 4, d: 9 },
+      { country: "Tunisia", label: "عيد العمال", m: 5, d: 1 },
+      { country: "Tunisia", label: "عيد الجمهورية", m: 7, d: 25 },
+      { country: "Tunisia", label: "عيد الثورة", m: 12, d: 17 },
 
-  <div class="legend">
-    <span><i class="dot today"></i> اليوم</span>
-    <span><i class="dot weekend"></i> عطلة نهاية الأسبوع</span>
-    <span><i class="dot national"></i> عيد وطني</span>
-    <span><i class="dot ramadan"></i> رمضان</span>
-    <span><i class="dot hijri"></i> مناسبة هجرية</span>
-  </div>
+      { country: "Algeria", label: "New Year day", m: 1, d: 1 },
+      { country: "Algeria", label: "Amazigh New Year (Yennayer)", m: 1, d: 12 },
+      { country: "Algeria", label: "Labour Day", m: 5, d: 1 },
+      { country: "Algeria", label: "Independence Day", m: 7, d: 5 },
+      { country: "Algeria", label: "Revolution Day", m: 11, d: 1 },
 
-  <p class="note">
-    قد تختلف تواريخ المناسبات الهجرية حسب رؤية الهلال والبلد.
-  </p>
+      { country: "Egypt", label: "New Year day", m: 1, d: 1 },
+      { country: "Egypt", label: "Revolution Day", m: 1, d: 25 },
+      { country: "Egypt", label: "Labor Day", m: 5, d: 1 },
+      { country: "Egypt", label: "Revolution Day", m: 7, d: 23 },
+      { country: "Egypt", label: "Armed Forces Day", m: 10, d: 6 },
 
-</section>
+      { country: "France", label: "New Year day", m: 1, d: 1 },
+      { country: "France", label: "Labour Day", m: 5, d: 1 },
+      { country: "France", label: "Victory in Europe Day", m: 5, d: 8 },
+      { country: "France", label: "Bastille Day", m: 7, d: 14 },
+      { country: "France", label: "Armistice Day", m: 11, d: 11 },
 
-<aside class="panel side-panel">
+      { country: "Senegal", label: "New Year day", m: 1, d: 1 },
+      { country: "Senegal", label: "Labour Day", m: 5, d: 1 },
+      { country: "Senegal", label: "Independence Day", m: 4, d: 4 },
+      { country: "Senegal", label: "All Saints' Day", m: 11, d: 1 },
 
-  <section>
-    <h3>الأعياد الوطنيّة</h3>
-    <div id="holidays"></div>
-  </section>
+      { country: "Morocco", label: "Jour de l'An", m: 1, d: 1 },
+      { country: "Morocco", label: "Manifeste de l'Indépendance", m: 1, d: 11 },
+      { country: "Morocco", label: "Nouvel An Amazigh (Yennayer)", m: 1, d: 14 },
+      { country: "Morocco", label: "Fête du Travail", m: 5, d: 1 },
+      { country: "Morocco", label: "Fête Nationale", m: 5, d: 23 },
+      { country: "Morocco", label: "Fête du Trône", m: 7, d: 30 },
+      { country: "Morocco", label: "Allégeance Oued Eddahab", m: 8, d: 14 },
+      { country: "Morocco", label: "Révolution du Roi et du Peuple", m: 8, d: 20 },
+      { country: "Morocco", label: "Fête de la Jeunesse", m: 8, d: 21 },
+      { country: "Morocco", label: "Anniversaire de la Marche Verte", m: 11, d: 6 },
+      { country: "Morocco", label: "Fête de l'Indépendance", m: 11, d: 18 }
+    ];
 
-  <section>
-    <h3>الأعياد الدّينيّة</h3>
-    <div id="hijriholidays"></div>
-  </section>
+    const today = new Date();
+    const cyear = today.getFullYear();
+    const cmonth = today.getMonth() + 1;
+    const cday = today.getDate();
 
-</aside>
-</main>
-</div>
-
-<script>
-let hijriholiday = [];
-
-const days = [
-  "الإثنين","الثلاثاء","الأربعاء",
-  "الخميس","الجمعة","السبت","الأحد"
-];
-
-const months = [
-  "جانفي","فيفري","مارس","أفريل",
-  "ماي","جوان","جويلية","أوت",
-  "سبتمبر","أكتوبر","نوفمبر","ديسمبر"
-];
-
-const monthEnglish = [
-  "Jan","Feb","Mar","Apr","May","Jun",
-  "Jul","Aug","Sep","Oct","Nov","Dec"
-];
-
-const holidays = [
-  {country:"Tunisia",label:"رأس السنة الميلادية",m:1,d:1},
-  {country:"Tunisia",label:"عيد الاستقلال",m:3,d:20},
-  {country:"Tunisia",label:"عيد الشهداء",m:4,d:9},
-  {country:"Tunisia",label:"عيد العمال",m:5,d:1},
-  {country:"Tunisia",label:"عيد الجمهورية",m:7,d:25},
-  {country:"Tunisia",label:"عيد الثورة",m:12,d:17},
-
-  {country:"Algeria",label:"New Year day",m:1,d:1},
-  {country:"Algeria",label:"Amazigh New Year (Yennayer)",m:1,d:12},
-  {country:"Algeria",label:"Labour Day",m:5,d:1},
-  {country:"Algeria",label:"Independence Day",m:7,d:5},
-  {country:"Algeria",label:"Revolution Day",m:11,d:1},
-
-  {country:"Egypt",label:"New Year day",m:1,d:1},
-  {country:"Egypt",label:"Revolution Day",m:1,d:25},
-  {country:"Egypt",label:"Labor Day",m:5,d:1},
-  {country:"Egypt",label:"Revolution Day",m:7,d:23},
-  {country:"Egypt",label:"Armed Forces Day",m:10,d:6},
-
-  {country:"France",label:"New Year day",m:1,d:1},
-  {country:"France",label:"Labour Day",m:5,d:1},
-  {country:"France",label:"Victory in Europe Day",m:5,d:8},
-  {country:"France",label:"Bastille Day",m:7,d:14},
-  {country:"France",label:"Armistice Day",m:11,d:11},
-
-  {country:"Senegal",label:"New Year day",m:1,d:1},
-  {country:"Senegal",label:"Labour Day",m:5,d:1},
-  {country:"Senegal",label:"Independence Day",m:4,d:4},
-  {country:"Senegal",label:"All Saints' Day",m:11,d:1},
-
-  {country:"Morocco",label:"Jour de l'An",m:1,d:1},
-  {country:"Morocco",label:"Manifeste de l'Indépendance",m:1,d:11},
-  {country:"Morocco",label:"Nouvel An Amazigh (Yennayer)",m:1,d:14},
-  {country:"Morocco",label:"Fête du Travail",m:5,d:1},
-  {country:"Morocco",label:"Fête Nationale",m:5,d:23},
-  {country:"Morocco",label:"Fête du Trône",m:7,d:30},
-  {country:"Morocco",label:"Allégeance Oued Eddahab",m:8,d:14},
-  {country:"Morocco",label:"Révolution du Roi et du Peuple",m:8,d:20},
-  {country:"Morocco",label:"Fête de la Jeunesse",m:8,d:21},
-  {country:"Morocco",label:"Anniversaire de la Marche Verte",m:11,d:6},
-  {country:"Morocco",label:"Fête de l'Indépendance",m:11,d:18}
-];
-
-const today = new Date();
-const cyear = today.getFullYear();
-const cmonth = today.getMonth()+1;
-const cday = today.getDate();
-
-function getDayMondayFirst(year,month,day) {
-  return (new Date(year,month-1,day).getDay()+6)%7;
-}
-
-function getHijriDate(dateString) {
-  try {
-    if (typeof HijriJS === "undefined") return "";
-    return HijriJS.toHijri(dateString,"/").toString();
-  } catch(e) {
-    console.error("Hijri conversion error:",e);
-    return "";
-  }
-}
-
-function clearCalendar() {
-  hijriholiday = [];
-
-  for(let i=1;i<=12;i++) {
-    document.getElementById("t"+i).innerHTML =
-      '<tr><th colspan="7">'+monthEnglish[i-1]+'</th></tr>';
-  }
-}
-
-function getHijriHoliday(hijri,date) {
-  const monthDay = hijri.slice(0,5);
-
-  const events = {
-    "01/01":"رأس السّنة الهجريّة",
-    "01/10":"عيد الفطر",
-    "10/12":"عيد الإضحى",
-    "12/03":"المولد النّبوي"
-  };
-
-  return events[monthDay] || null;
-}
-
-function cal(m,y) {
-  const table = document.getElementById("t"+m);
-
-  const header = document.createElement("tr");
-
-  days.forEach(day => {
-    const th = document.createElement("th");
-    th.textContent = day;
-    header.appendChild(th);
-  });
-
-  table.appendChild(header);
-
-  const firstDay = getDayMondayFirst(y,m,1);
-  const totalDays = new Date(y,m,0).getDate();
-
-  let dayNumber = 1;
-
-  for(let week=0;week<6;week++) {
-    const tr = document.createElement("tr");
-
-    for(let col=0;col<7;col++) {
-      const td = document.createElement("td");
-
-      const cellIndex = week*7+col;
-
-      if(cellIndex>=firstDay && dayNumber<=totalDays) {
-        const d = dayNumber++;
-        td.textContent = d;
-
-        const date = new Date(y,m-1,d);
-        const dateString =
-          `${d}/${m}/${y}`;
-
-        const hijri = getHijriDate(dateString);
-
-        if(y===cyear && m===cmonth && d===cday) {
-          td.classList.add("today");
-          td.title = "Today";
-        }
-
-        if(col===4 || col===5) {
-          td.classList.add("weekend");
-          td.title = "Weekend";
-        }
-
-        const national = holidays.find(h =>
-          h.country===document.getElementById("mycountry").value &&
-          Number(h.m)===m &&
-          Number(h.d)===d
-        );
-
-        if(national) {
-          td.classList.add("national-holiday");
-          td.title = national.label;
-        }
-
-        if(hijri && hijri.slice(3,5)==="09") {
-          td.classList.add("ramadan");
-          td.title = "Ramadan";
-        }
-
-        const hijriEvent = hijri ? getHijriHoliday(hijri,dateString) : null;
-
-        if(hijriEvent) {
-          td.classList.add("hijri-holiday");
-
-          if(!hijriholiday.some(h=>h.date===dateString)) {
-            hijriholiday.push({
-              title:hijriEvent,
-              date:dateString
-            });
-          }
-
-          td.title = hijriEvent;
-        }
-      }
-
-      tr.appendChild(td);
+    function getDayMondayFirst(year, month, day) {
+      return (new Date(year, month - 1, day).getDay() + 6) % 7;
     }
 
-    table.appendChild(tr);
+    function getHijriDate(dateString) {
+      try {
+        if (typeof HijriJS === "undefined") return "";
+        return HijriJS.toHijri(dateString, "/").toString();
+      } catch (e) {
+        console.error("Hijri conversion error:", e);
+        return "";
+      }
+    }
 
-    if(dayNumber>totalDays) break;
-  }
-}
+    function clearCalendar() {
+      hijriholiday = [];
 
-function showHolidays(country,year) {
-  const container = document.getElementById("holidays");
-  container.innerHTML = "";
+      for (let i = 1; i <= 12; i++) {
+        document.getElementById("t" + i).innerHTML =
+          '<tr><th colspan="7">' + monthEnglish[i - 1] + '</th></tr>';
+      }
+    }
 
-  const table = document.createElement("table");
+    function getHijriHoliday(hijri, date) {
+      const monthDay = hijri.slice(0, 5);
 
-  holidays
-    .filter(h=>h.country===country)
-    .forEach(h=>{
-      const tr = document.createElement("tr");
+      const events = {
+        "01/01": "رأس السّنة الهجريّة",
+        "01/10": "عيد الفطر",
+        "10/12": "عيد الإضحى",
+        "12/03": "المولد النّبوي"
+      };
 
-      const tdDate = document.createElement("td");
-      tdDate.textContent =
-        `${String(h.d).padStart(2,"0")}/${String(h.m).padStart(2,"0")}/${year}`;
+      return events[monthDay] || null;
+    }
 
-      const tdLabel = document.createElement("td");
-      tdLabel.textContent = h.label;
+    function cal(m, y) {
+      const table = document.getElementById("t" + m);
 
-      tr.append(tdDate,tdLabel);
-      table.appendChild(tr);
-    });
+      const header = document.createElement("tr");
 
-  container.appendChild(table);
-}
+      days.forEach(day => {
+        const th = document.createElement("th");
+        th.textContent = day;
+        header.appendChild(th);
+      });
 
-function showHijriHolidays() {
-  const container = document.getElementById("hijriholidays");
-  container.innerHTML = "";
+      table.appendChild(header);
 
-  const table = document.createElement("table");
+      const firstDay = getDayMondayFirst(y, m, 1);
+      const totalDays = new Date(y, m, 0).getDate();
 
-  hijriholiday
-    .sort((a,b)=>{
-      const [da,ma,ya] = a.date.split("/").map(Number);
-      const [db,mb,yb] = b.date.split("/").map(Number);
-      return new Date(ya,ma-1,da)-new Date(yb,mb-1,db);
-    })
-    .forEach(h=>{
-      const tr = document.createElement("tr");
+      let dayNumber = 1;
 
-      const tdDate = document.createElement("td");
-      tdDate.textContent = h.date;
+      for (let week = 0; week < 6; week++) {
+        const tr = document.createElement("tr");
 
-      const tdLabel = document.createElement("td");
-      tdLabel.textContent = h.title;
+        for (let col = 0; col < 7; col++) {
+          const td = document.createElement("td");
 
-      tr.append(tdDate,tdLabel);
-      table.appendChild(tr);
-    });
+          const cellIndex = week * 7 + col;
 
-  container.appendChild(table);
-}
+          if (cellIndex >= firstDay && dayNumber <= totalDays) {
+            const d = dayNumber++;
+            td.textContent = d;
 
-function Cal() {
-  const input = document.getElementById("iY");
-  const country = document.getElementById("mycountry").value;
+            const date = new Date(y, m - 1, d);
+            const dateString =
+              `${d}/${m}/${y}`;
 
-  let year = Number(input.value);
+            const hijri = getHijriDate(dateString);
 
-  if(!year) {
-    year = cyear;
-    input.value = year;
-  }
+            if (y === cyear && m === cmonth && d === cday) {
+              td.classList.add("today");
+              td.title = "Today";
+            }
 
-  if(year<1 || year>3000) {
-    alert("Please enter a year between 1 and 3000.");
-    return;
-  }
+            if (col === 4 || col === 5) {
+              td.classList.add("weekend");
+              td.title = "Weekend";
+            }
 
-  clearCalendar();
+            const national = holidays.find(h =>
+              h.country === document.getElementById("mycountry").value &&
+              Number(h.m) === m &&
+              Number(h.d) === d
+            );
 
-  for(let m=1;m<=12;m++) {
-    cal(m,year);
-  }
+            if (national) {
+              td.classList.add("national-holiday");
+              td.title = national.label;
+            }
 
-  showHolidays(country,year);
-  showHijriHolidays();
+            if (hijri && hijri.slice(3, 5) === "09") {
+              td.classList.add("ramadan");
+              td.title = "Ramadan";
+            }
 
-  document.getElementById("taqwim").textContent =
-    "التّقويم السّنوي لسنة "+year;
-}
+            const hijriEvent = hijri ? getHijriHoliday(hijri, dateString) : null;
 
-document.getElementById("iY").value = cyear;
-Cal();
-</script>
+            if (hijriEvent) {
+              td.classList.add("hijri-holiday");
+
+              if (!hijriholiday.some(h => h.date === dateString)) {
+                hijriholiday.push({
+                  title: hijriEvent,
+                  date: dateString
+                });
+              }
+
+              td.title = hijriEvent;
+            }
+          }
+
+          tr.appendChild(td);
+        }
+
+        table.appendChild(tr);
+
+        if (dayNumber > totalDays) break;
+      }
+    }
+
+    function showHolidays(country, year) {
+      const container = document.getElementById("holidays");
+      container.innerHTML = "";
+
+      const table = document.createElement("table");
+
+      holidays
+        .filter(h => h.country === country)
+        .forEach(h => {
+          const tr = document.createElement("tr");
+
+          const tdDate = document.createElement("td");
+          tdDate.textContent =
+            `${String(h.d).padStart(2, "0")}/${String(h.m).padStart(2, "0")}/${year}`;
+
+          const tdLabel = document.createElement("td");
+          tdLabel.textContent = h.label;
+
+          tr.append(tdDate, tdLabel);
+          table.appendChild(tr);
+        });
+
+      container.appendChild(table);
+    }
+
+    function showHijriHolidays() {
+      const container = document.getElementById("hijriholidays");
+      container.innerHTML = "";
+
+      const table = document.createElement("table");
+
+      hijriholiday
+        .sort((a, b) => {
+          const [da, ma, ya] = a.date.split("/").map(Number);
+          const [db, mb, yb] = b.date.split("/").map(Number);
+          return new Date(ya, ma - 1, da) - new Date(yb, mb - 1, db);
+        })
+        .forEach(h => {
+          const tr = document.createElement("tr");
+
+          const tdDate = document.createElement("td");
+          tdDate.textContent = h.date;
+
+          const tdLabel = document.createElement("td");
+          tdLabel.textContent = h.title;
+
+          tr.append(tdDate, tdLabel);
+          table.appendChild(tr);
+        });
+
+      container.appendChild(table);
+    }
+
+    function Cal() {
+      const input = document.getElementById("iY");
+      const country = document.getElementById("mycountry").value;
+
+      let year = Number(input.value);
+
+      if (!year) {
+        year = cyear;
+        input.value = year;
+      }
+
+      if (year < 1 || year > 3000) {
+        alert("Please enter a year between 1 and 3000.");
+        return;
+      }
+
+      clearCalendar();
+
+      for (let m = 1; m <= 12; m++) {
+        cal(m, year);
+      }
+
+      showHolidays(country, year);
+      showHijriHolidays();
+
+      document.getElementById("taqwim").textContent =
+        "التّقويم السّنوي لسنة " + year;
+    }
+
+    document.getElementById("iY").value = cyear;
+    Cal();
+  </script>
 
 </body>
+
 </html>
